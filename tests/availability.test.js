@@ -139,6 +139,15 @@ for (const s of SIZES) {
   });
 }
 
+test('a size listed twice is only full when both listings are', async () => {
+  const full = feedWith()[SIZES[2].id];
+  const openGroup = { ...full, id: 'second-10x20', available_units_count: 1 };
+  for (const pair of [[full, openGroup], [openGroup, full]]) {
+    const { page } = await open(Object.fromEntries(pair.map((g) => [g.id, g])));
+    assertAvailable((await read(page))['10x20'], { id: 'second-10x20' }, '1 unit available — move in today');
+  }
+});
+
 test('mobile: each size has a visible, tappable button on its card', async () => {
   const { page } = await open(feedWith({ '10x20': 1 }), { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   for (const s of SIZES) {

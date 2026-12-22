@@ -122,7 +122,8 @@
         var groups = {};
         Object.keys(raw || {}).forEach(function (id) {
           var key = raw[id] && keyFor(raw[id].size);
-          if (key) groups[key] = raw[id];
+          // If a size is ever listed twice, it is only full when every listing is.
+          if (key && (!groups[key] || groups[key].available_units_count === 0 || raw[id].available_units_count > 0)) groups[key] = raw[id];
         });
         // Requests can finish out of order. Never replace a newer answer with an
         // older one, or show an answer that took too long to arrive.
