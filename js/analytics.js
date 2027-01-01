@@ -1,5 +1,5 @@
 /**
- * WI 64 Self Storage — GA4 + conversion events (event delegation).
+ * WI 64 Self Storage — GA4 + conversion events (event delegation), and Microsoft Clarity.
  * SETUP: replace GA_ID below with the real Measurement ID (G-XXXXXXXXXX).
  * Until then this file is inert — it loads nothing and tracks nothing.
  *
@@ -23,6 +23,13 @@
   window.gtag = gtag;
   gtag('js', new Date());
   gtag('config', GA_ID);
+
+  // Microsoft Clarity: clicks, scrolling and recordings of visits. It hides what is typed into a form.
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  var c = document.createElement('script');
+  c.async = true;
+  c.src = 'https://www.clarity.ms/tag/102e5gzeydn';
+  document.head.appendChild(c);
 
   // One listener catches every matching link on the page
   document.addEventListener('click', function (e) {
